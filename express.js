@@ -1,10 +1,14 @@
 import "dotenv/config";
+import { inject } from "@vercel/analytics";
 import statsCard from "./api/index.js";
 import repoCard from "./api/pin.js";
 import langCard from "./api/top-langs.js";
 import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
 import express from "express";
+
+// Initialize Vercel Web Analytics
+inject();
 
 const app = express();
 const router = express.Router();
